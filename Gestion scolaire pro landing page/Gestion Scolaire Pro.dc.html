@@ -21,10 +21,8 @@
 </helmet>
 <div style="min-height:100vh;width:100%;background:linear-gradient(180deg, #0d1f44 0%, #0a1730 100%);display:flex;align-items:center;justify-content:center;padding:56px 24px;font-family:'Manrope',system-ui,sans-serif;position:relative;overflow:hidden;">
 
-  <div style="position:absolute;inset:0;">
-    <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="gsp-bg" shape="rect" fit="cover" src="assets/bg.png" placeholder="Glissez une image de fond" style="display:block;width:100%;height:100%;" hint-size="100%,100%"></x-import>
-  </div>
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(9,20,44,0.45) 0%, rgba(8,16,34,0.58) 55%, rgba(7,14,30,0.78) 100%);pointer-events:none;"></div>
+  <div style="position:absolute;inset:0;background-image:url('assets/bg.png');background-size:cover;background-position:center;"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(9,20,44,0.62) 0%, rgba(8,16,34,0.74) 55%, rgba(7,14,30,0.88) 100%);pointer-events:none;"></div>
   
   <div style="position:absolute;bottom:-160px;right:-100px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle, rgba(22,48,107,0.55) 0%, rgba(22,48,107,0) 70%);pointer-events:none;"></div>
 
