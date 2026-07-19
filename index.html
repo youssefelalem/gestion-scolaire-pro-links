@@ -3,110 +3,519 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gestion Scolaire Pro — Liens</title>
-<meta name="description" content="Gestion Scolaire Pro — Simple, rapide & sécurisé. Découvrez la démo, suivez-nous sur Instagram ou contactez-nous sur WhatsApp.">
+<title>Gestion Scolaire Pro — Liens officiels</title>
+<meta name="description" content="Gestion Scolaire Pro — plateforme simple, rapide &amp; sécurisée pour gérer votre établissement : élèves, notes, paiements, absences. Accédez au site, suivez-nous sur Instagram ou contactez-nous sur WhatsApp.">
 
 <meta property="og:title" content="Gestion Scolaire Pro">
-<meta property="og:description" content="Simple, rapide & sécurisé. Boostez votre production avec nous.">
-<meta property="og:image" content="assets/gsp-logo.png">
+<meta property="og:description" content="Simple, rapide &amp; sécurisé. Gérez votre établissement scolaire en toute simplicité.">
+<meta property="og:image" content="assets/og-logo.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="ar_MA">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gestion Scolaire Pro">
+<meta name="twitter:description" content="Simple, rapide &amp; sécurisé. Gérez votre établissement scolaire en toute simplicité.">
 <meta name="theme-color" content="#0c1b3a">
-<link rel="icon" type="image/png" href="assets/gsp-logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=2">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/gsp-bg.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Gestion Scolaire Pro",
+  "url": "https://gestion-scolaire-pro.vercel.app/",
+  "logo": "assets/og-logo.png",
+  "sameAs": ["https://www.instagram.com/gestionscolairepro/"],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "gestionscolairepro@gmail.com",
+    "contactType": "customer support"
+  }
+}
+</script>
 
 <style>
   *{box-sizing:border-box;margin:0;padding:0;}
-  html,body{background:#0c1b3a;}
-  @keyframes gsp-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
-  .gsp-link{text-decoration:none;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;}
-  .gsp-link:hover{transform:translateY(-3px);}
+  :root{
+    --navy-900:#081227;
+    --navy-800:#0a1730;
+    --navy-700:#0d1f44;
+    --blue:#1e6ff2;
+    --blue-dark:#1656d6;
+    --green:#3fd07a;
+    --text:#ffffff;
+    --text-soft:#c2d0ec;
+    --text-dim:#9fb1d4;
+    --text-faint:#6a7ca3;
+    --card:rgba(255,255,255,0.05);
+    --card-hover:rgba(255,255,255,0.09);
+    --card-border:rgba(255,255,255,0.09);
+    --radius:18px;
+  }
+  html,body{background:var(--navy-800);}
+  body{font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  html.lang-ar body{font-family:'Tajawal','Manrope',system-ui,sans-serif;}
+  html.lang-ar .gsp-link__title,
+  html.lang-ar .status__label,
+  html.lang-ar .tagline{font-family:'Tajawal',sans-serif;}
+
+  .page{
+    min-height:100vh;
+    min-height:100dvh;
+    width:100%;
+    background:linear-gradient(180deg,var(--navy-700) 0%,var(--navy-800) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:64px 24px;
+    position:relative;
+    overflow:hidden;
+  }
+  .page__bg{
+    position:absolute;inset:0;
+    background-image:url('assets/gsp-bg.jpg');
+    background-size:cover;
+    background-position:center;
+  }
+  .page__veil{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(9,20,44,0.62) 0%,rgba(8,16,34,0.74) 55%,rgba(7,14,30,0.88) 100%);
+    pointer-events:none;
+  }
+  .orb{position:absolute;border-radius:50%;pointer-events:none;}
+  .orb--right{
+    bottom:-160px;right:-100px;width:420px;height:420px;
+    background:radial-gradient(circle,rgba(22,48,107,0.55) 0%,rgba(22,48,107,0) 70%);
+    animation:orb-drift 14s ease-in-out infinite;
+  }
+  .orb--left{
+    top:-140px;left:-120px;width:380px;height:380px;
+    background:radial-gradient(circle,rgba(30,111,242,0.22) 0%,rgba(30,111,242,0) 70%);
+    animation:orb-drift 18s ease-in-out infinite reverse;
+  }
+
+  .lang-switch{
+    position:absolute;top:18px;right:18px;z-index:2;
+    display:flex;gap:4px;padding:4px;border-radius:999px;
+    background:rgba(10,23,48,0.78);
+    border:1px solid rgba(255,255,255,0.12);
+  }
+  .lang-btn{
+    border:none;cursor:pointer;
+    padding:6px 13px;border-radius:999px;
+    background:transparent;color:var(--text-dim);
+    font-family:'Manrope','Tajawal',system-ui,sans-serif;
+    font-size:13px;font-weight:700;letter-spacing:0.02em;
+    transition:background .18s ease,color .18s ease;
+  }
+  .lang-btn:hover{color:var(--text-soft);}
+  .lang-btn:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px;}
+  .lang-btn.active{background:rgba(30,111,242,0.85);color:#fff;}
+
+  .card{
+    width:100%;max-width:480px;
+    display:flex;flex-direction:column;align-items:center;
+    text-align:center;position:relative;z-index:1;
+  }
+
+  .logo-wrap{position:relative;display:flex;align-items:center;justify-content:center;}
+  .logo-wrap::before{
+    content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,rgba(30,111,242,0.28) 0%,rgba(30,111,242,0) 70%);
+    pointer-events:none;
+  }
+  .logo-badge{
+    position:relative;
+    width:124px;height:124px;border-radius:30px;
+    background:linear-gradient(155deg,#ffffff 0%,#eef4ff 100%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 20px 50px -12px rgba(8,18,42,0.7),0 0 0 1px rgba(255,255,255,0.06);
+    animation:gsp-float 5s ease-in-out infinite;
+  }
+  .logo-badge img{width:92px;height:92px;object-fit:contain;}
+
+  .card h1{
+    margin-top:26px;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:800;font-size:34px;letter-spacing:-0.02em;
+    color:var(--text);line-height:1.1;
+  }
+  .tagline{
+    margin-top:14px;font-size:16px;line-height:1.55;
+    color:var(--text-soft);max-width:380px;
+  }
+  .tagline__sub{color:#aebfde;}
+  html.lang-ar .tagline{font-size:17px;}
+
+  .status{
+    margin-top:18px;display:flex;align-items:center;gap:8px;
+    padding:7px 14px;border-radius:999px;
+    background:rgba(30,111,242,0.14);
+    border:1px solid rgba(30,111,242,0.3);
+  }
+  .status__dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 0 3px rgba(63,208,122,0.2);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  .status__label{font-size:13px;font-weight:600;color:#cdd9f4;letter-spacing:0.01em;}
+
+  .chips{
+    margin-top:20px;list-style:none;
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+    max-width:400px;
+  }
+  .chips li{
+    font-size:12px;font-weight:600;color:var(--text-dim);
+    padding:6px 12px;border-radius:999px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    letter-spacing:0.01em;white-space:nowrap;
+  }
+  html.lang-ar .chips li{font-size:13px;}
+
+  .links{margin-top:30px;width:100%;display:flex;flex-direction:column;gap:14px;}
+
+  .gsp-link{
+    text-decoration:none;
+    display:flex;align-items:center;gap:14px;
+    padding:15px 20px;border-radius:var(--radius);
+    background:var(--card);
+    border:1px solid var(--card-border);
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;
+    position:relative;overflow:hidden;
+  }
+  .gsp-link::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,0.10),transparent 65%);
+    opacity:0;transition:opacity .25s ease;
+    pointer-events:none;
+  }
+  .gsp-link:hover::before{opacity:1;}
+  .gsp-link:hover{transform:translateY(-3px);background:var(--card-hover);border-color:rgba(255,255,255,0.16);}
   .gsp-link:active{transform:translateY(0);}
+  .gsp-link:focus-visible{outline:2px solid #6ea8ff;outline-offset:3px;}
+  .gsp-link__chev{flex:none;transition:transform .18s ease;}
+  .gsp-link:hover .gsp-link__chev{transform:translateX(3px);}
+  html[dir="rtl"] .gsp-link__chev{transform:scaleX(-1);}
+  html[dir="rtl"] .gsp-link:hover .gsp-link__chev{transform:scaleX(-1) translateX(-3px);}
+
+  .gsp-link__icon{
+    flex:none;width:42px;height:42px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .gsp-link__body{flex:1;text-align:start;display:flex;flex-direction:column;gap:2px;}
+  .gsp-link__title{font-size:15px;font-weight:700;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;}
+  .gsp-link__desc{font-size:13px;color:var(--text-dim);}
+  html.lang-ar .gsp-link__desc{font-size:14px;}
+
+  .gsp-link--primary{
+    padding:17px 22px;border:none;
+    background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dark) 100%);
+    box-shadow:0 14px 30px -10px rgba(30,111,242,0.7);
+  }
+  .gsp-link--primary:hover{
+    background:linear-gradient(135deg,#3480f5 0%,#1e63e2 100%);
+    box-shadow:0 18px 36px -10px rgba(30,111,242,0.85);
+  }
+  .gsp-link--primary .gsp-link__icon{background:rgba(255,255,255,0.16);}
+  .gsp-link--primary .gsp-link__title{font-size:16px;}
+  .gsp-link--primary .gsp-link__desc{color:rgba(255,255,255,0.78);}
+  .gsp-link--primary::after{
+    content:"";position:absolute;top:0;bottom:0;left:-80%;width:50%;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,0.22),transparent);
+    transform:skewX(-20deg);
+    animation:shine 4.5s ease-in-out infinite;
+    pointer-events:none;
+  }
+
+  .icon--instagram{background:linear-gradient(135deg,#f9ce34 0%,#ee2a7b 50%,#6228d7 100%);}
+  .icon--whatsapp{background:#25d366;}
+  .icon--email{background:#ea4335;}
+
+  .share{
+    margin-top:24px;
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 18px;border-radius:999px;
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.14);
+    color:var(--text-dim);
+    font-family:inherit;
+    font-size:13px;font-weight:600;
+    cursor:pointer;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .share:hover{background:rgba(255,255,255,0.06);color:var(--text-soft);border-color:rgba(255,255,255,0.24);}
+  .share:focus-visible{outline:2px solid #6ea8ff;outline-offset:3px;}
+  html.lang-ar .share{font-size:14px;}
+
+  .footer{margin-top:30px;font-size:13px;color:var(--text-faint);}
+
+  .toast{
+    position:fixed;left:50%;bottom:32px;
+    transform:translate(-50%,16px);
+    padding:11px 22px;border-radius:999px;
+    background:rgba(16,32,66,0.95);
+    border:1px solid rgba(110,168,255,0.35);
+    color:#dbe6fb;font-size:14px;font-weight:600;
+    font-family:inherit;
+    opacity:0;pointer-events:none;
+    transition:opacity .25s ease,transform .25s ease;
+    z-index:10;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  .reveal{animation:rise .6s ease both;animation-delay:var(--d,0s);}
+
+  @keyframes gsp-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(63,208,122,0.2);}50%{box-shadow:0 0 0 6px rgba(63,208,122,0.08);}}
+  @keyframes shine{0%,60%{left:-80%;}100%{left:130%;}}
+  @keyframes orb-drift{0%,100%{transform:translate(0,0);}50%{transform:translate(-24px,18px);}}
+  @keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+  @media (max-width:420px){
+    .page{padding:76px 18px 44px;}
+    .card h1{font-size:29px;}
+    .logo-badge{width:108px;height:108px;border-radius:26px;}
+    .logo-badge img{width:80px;height:80px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{animation:none;}
+    .logo-badge,.status__dot,.orb--right,.orb--left{animation:none;}
+    .gsp-link--primary::after{display:none;}
+    .gsp-link,.gsp-link__chev,.gsp-link::before,.share,.lang-btn{transition:none;}
+  }
 </style>
 </head>
 <body>
 
-<div style="min-height:100vh;width:100%;background:linear-gradient(180deg, #0d1f44 0%, #0a1730 100%);display:flex;align-items:center;justify-content:center;padding:56px 24px;font-family:'Manrope',system-ui,sans-serif;position:relative;overflow:hidden;">
+<div class="page">
 
-  <div style="position:absolute;inset:0;background-image:url('assets/gsp-bg.png');background-size:cover;background-position:center;"></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(9,20,44,0.62) 0%, rgba(8,16,34,0.74) 55%, rgba(7,14,30,0.88) 100%);pointer-events:none;"></div>
+  <div class="page__bg"></div>
+  <div class="page__veil"></div>
+  <div class="orb orb--right"></div>
+  <div class="orb orb--left"></div>
 
-  <div style="position:absolute;bottom:-160px;right:-100px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle, rgba(22,48,107,0.55) 0%, rgba(22,48,107,0) 70%);pointer-events:none;"></div>
-
-  <div style="width:100%;max-width:480px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1;">
-
-    <div style="display:flex;flex-direction:column;align-items:center;">
-      <div style="width:124px;height:124px;border-radius:30px;background:linear-gradient(155deg,#ffffff 0%,#eef4ff 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px -12px rgba(8,18,42,0.7), 0 0 0 1px rgba(255,255,255,0.06);animation:gsp-float 5s ease-in-out infinite;">
-        <img src="assets/gsp-logo.png" alt="Gestion Scolaire Pro" style="width:92px;height:92px;object-fit:contain;">
-      </div>
-    </div>
-
-    <h1 style="margin-top:26px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:34px;letter-spacing:-0.02em;color:#ffffff;line-height:1.1">Gestion Scolaire Pro</h1>
-
-    <p style="margin-top:14px;font-size:16px;line-height:1.55;color:#c2d0ec;max-width:380px">Simple, rapide &amp; sécurisé.<br><span style="color:#aebfde;">Boostez votre production avec nous.</span></p>
-
-    <div style="margin-top:18px;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(30,111,242,0.14);border:1px solid rgba(30,111,242,0.3)">
-      <span style="width:8px;height:8px;border-radius:50%;background:#3fd07a;box-shadow:0 0 0 3px rgba(63,208,122,0.2);"></span>
-      <span style="font-size:13px;font-weight:600;color:#cdd9f4;letter-spacing:0.01em;">Disponible — essayez la démo</span>
-    </div>
-
-    <div style="margin-top:32px;width:100%;display:flex;flex-direction:column;gap:14px;">
-
-      <a class="gsp-link" href="https://demo.gestionscolairepro.com" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;padding:17px 22px;border-radius:18px;background:linear-gradient(135deg,#1e6ff2 0%,#1656d6 100%);box-shadow:0 14px 30px -10px rgba(30,111,242,0.7)">
-        <span style="flex:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,0.16);display:flex;align-items:center;justify-content:center;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#fff"></path></svg>
-        </span>
-        <span style="flex:1;text-align:left;display:flex;flex-direction:column;gap:2px;">
-          <span style="font-size:16px;font-weight:700;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;">Voir la démo</span>
-          <span style="font-size:13px;color:rgba(255,255,255,0.78);">Découvrez la plateforme en direct</span>
-        </span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex:none;"><path d="M9 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      </a>
-
-      <a class="gsp-link" href="https://www.instagram.com/gestionscolairepro/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;padding:15px 20px;border-radius:18px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09)">
-        <span style="flex:none;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#f9ce34 0%,#ee2a7b 50%,#6228d7 100%);display:flex;align-items:center;justify-content:center;">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5.5" stroke="#fff" stroke-width="1.9"></rect><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.9"></circle><circle cx="17.2" cy="6.8" r="1.3" fill="#fff"></circle></svg>
-        </span>
-        <span style="flex:1;text-align:left;display:flex;flex-direction:column;gap:2px;">
-          <span style="font-size:15px;font-weight:700;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;">Instagram</span>
-          <span style="font-size:13px;color:#9fb1d4;">Suivez nos actualités</span>
-        </span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;"><path d="M9 6l6 6-6 6" stroke="#7e93bd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      </a>
-
-      <a class="gsp-link" href="https://wa.me/212620247098" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;padding:15px 20px;border-radius:18px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09)">
-        <span style="flex:none;width:42px;height:42px;border-radius:12px;background:#25d366;display:flex;align-items:center;justify-content:center;">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12.05 2.5c-5.27 0-9.55 4.27-9.55 9.54 0 1.68.44 3.32 1.28 4.77L2.5 21.5l4.82-1.26a9.5 9.5 0 0 0 4.73 1.2h.01c5.26 0 9.54-4.27 9.54-9.54 0-2.55-.99-4.95-2.8-6.76a9.48 9.48 0 0 0-6.75-2.64Zm5.6 13.65c-.24.67-1.39 1.28-1.92 1.32-.49.04-.97.22-3.36-.7-2.83-1.12-4.62-4-4.76-4.18-.14-.19-1.13-1.5-1.13-2.87 0-1.36.71-2.03.97-2.31.24-.26.53-.33.7-.33.18 0 .35 0 .51.01.16.01.39-.06.6.46.24.58.8 2 .87 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.36-.42.49-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.94 1.22 2.21 1.36.28.14.44.12.6-.07.16-.19.69-.81.88-1.08.18-.28.37-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.21.51.32.07.11.07.65-.17 1.32Z"></path></svg>
-        </span>
-        <span style="flex:1;text-align:left;display:flex;flex-direction:column;gap:2px;">
-          <span style="font-size:15px;font-weight:700;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;">WhatsApp</span>
-          <span style="font-size:13px;color:#9fb1d4;">Contactez-nous directement</span>
-        </span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;"><path d="M9 6l6 6-6 6" stroke="#7e93bd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      </a>
-
-      <a class="gsp-link" href="mailto:gestionscolairepro@gmail.com" style="display:flex;align-items:center;gap:14px;padding:15px 20px;border-radius:18px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09)">
-        <span style="flex:none;width:42px;height:42px;border-radius:12px;background:#ea4335;display:flex;align-items:center;justify-content:center;">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="#fff"></rect><path d="M4 7l8 5.5L20 7" stroke="#ea4335" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        </span>
-        <span style="flex:1;text-align:left;display:flex;flex-direction:column;gap:2px;">
-          <span style="font-size:15px;font-weight:700;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;">Email</span>
-          <span style="font-size:13px;color:#9fb1d4;">gestionscolairepro@gmail.com</span>
-        </span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;"><path d="M9 6l6 6-6 6" stroke="#7e93bd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      </a>
-
-    </div>
-
-    <p style="margin-top:34px;font-size:13px;color:#6a7ca3">© <span id="gsp-year">2026</span> Gestion Scolaire Pro</p>
-
+  <div class="lang-switch" role="group" aria-label="Langue / Language / اللغة">
+    <button class="lang-btn active" type="button" data-lang="fr" aria-label="Français">FR</button>
+    <button class="lang-btn" type="button" data-lang="en" aria-label="English">EN</button>
+    <button class="lang-btn" type="button" data-lang="ar" aria-label="العربية">عربي</button>
   </div>
+
+  <main class="card">
+
+    <header class="reveal" style="--d:0s;display:flex;flex-direction:column;align-items:center;">
+      <div class="logo-wrap">
+        <div class="logo-badge">
+          <img src="assets/gsp-logo.png" alt="Logo Gestion Scolaire Pro" width="92" height="92">
+        </div>
+      </div>
+      <h1>Gestion Scolaire Pro</h1>
+      <p class="tagline"><span data-i18n="tagline1">Simple, rapide &amp; sécurisé.</span><br><span class="tagline__sub" data-i18n="tagline2">Gérez votre établissement en toute simplicité.</span></p>
+      <div class="status">
+        <span class="status__dot"></span>
+        <span class="status__label" data-i18n="status">En ligne — accédez à la plateforme</span>
+      </div>
+    </header>
+
+    <ul class="chips reveal" style="--d:.1s" aria-label="Fonctionnalités">
+      <li data-i18n="chip1">Élèves</li>
+      <li data-i18n="chip2">Enseignants</li>
+      <li data-i18n="chip3">Notes &amp; bulletins</li>
+      <li data-i18n="chip4">Paiements</li>
+      <li data-i18n="chip5">Absences</li>
+    </ul>
+
+    <nav class="links" aria-label="Liens officiels">
+
+      <a class="gsp-link gsp-link--primary reveal" style="--d:.18s" href="https://gestion-scolaire-pro.vercel.app/" target="_blank" rel="noopener">
+        <span class="gsp-link__icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.9"></circle><path d="M3.5 12h17M12 3.2c2.4 2.3 3.7 5.4 3.7 8.8s-1.3 6.5-3.7 8.8c-2.4-2.3-3.7-5.4-3.7-8.8s1.3-6.5 3.7-8.8Z" stroke="#fff" stroke-width="1.9" stroke-linecap="round"></path></svg>
+        </span>
+        <span class="gsp-link__body">
+          <span class="gsp-link__title" data-i18n="site_t">Accéder au site</span>
+          <span class="gsp-link__desc" data-i18n="site_d">Entrez sur la plateforme dès maintenant</span>
+        </span>
+        <svg class="gsp-link__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+
+      <a class="gsp-link reveal" style="--d:.26s" href="https://www.instagram.com/gestionscolairepro/" target="_blank" rel="noopener">
+        <span class="gsp-link__icon icon--instagram">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" stroke="#fff" stroke-width="1.9"></rect><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.9"></circle><circle cx="17.2" cy="6.8" r="1.3" fill="#fff"></circle></svg>
+        </span>
+        <span class="gsp-link__body">
+          <span class="gsp-link__title" data-i18n="ig_t">Instagram</span>
+          <span class="gsp-link__desc" data-i18n="ig_d">Suivez nos actualités</span>
+        </span>
+        <svg class="gsp-link__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="#7e93bd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+
+      <a class="gsp-link reveal" style="--d:.34s" href="https://wa.me/212620247098" target="_blank" rel="noopener">
+        <span class="gsp-link__icon icon--whatsapp">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.05 2.5c-5.27 0-9.55 4.27-9.55 9.54 0 1.68.44 3.32 1.28 4.77L2.5 21.5l4.82-1.26a9.5 9.5 0 0 0 4.73 1.2h.01c5.26 0 9.54-4.27 9.54-9.54 0-2.55-.99-4.95-2.8-6.76a9.48 9.48 0 0 0-6.75-2.64Zm5.6 13.65c-.24.67-1.39 1.28-1.92 1.32-.49.04-.97.22-3.36-.7-2.83-1.12-4.62-4-4.76-4.18-.14-.19-1.13-1.5-1.13-2.87 0-1.36.71-2.03.97-2.31.24-.26.53-.33.7-.33.18 0 .35 0 .51.01.16.01.39-.06.6.46.24.58.8 2 .87 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.36-.42.49-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.94 1.22 2.21 1.36.28.14.44.12.6-.07.16-.19.69-.81.88-1.08.18-.28.37-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.21.51.32.07.11.07.65-.17 1.32Z"></path></svg>
+        </span>
+        <span class="gsp-link__body">
+          <span class="gsp-link__title" data-i18n="wa_t">WhatsApp</span>
+          <span class="gsp-link__desc" data-i18n="wa_d">Contactez-nous directement</span>
+        </span>
+        <svg class="gsp-link__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="#7e93bd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+
+      <a class="gsp-link reveal" style="--d:.42s" href="mailto:gestionscolairepro@gmail.com">
+        <span class="gsp-link__icon icon--email">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="#fff"></rect><path d="M4 7l8 5.5L20 7" stroke="#ea4335" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </span>
+        <span class="gsp-link__body">
+          <span class="gsp-link__title" data-i18n="em_t">Email</span>
+          <span class="gsp-link__desc" dir="ltr">gestionscolairepro@gmail.com</span>
+        </span>
+        <svg class="gsp-link__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="#7e93bd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+
+    </nav>
+
+    <button class="share reveal" style="--d:.5s" id="gsp-share" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="2.6" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17.5" cy="5.5" r="2.6" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17.5" cy="18.5" r="2.6" stroke="currentColor" stroke-width="1.8"></circle><path d="m8.4 10.8 6.8-4M8.4 13.2l6.8 4" stroke="currentColor" stroke-width="1.8"></path></svg>
+      <span data-i18n="share">Partager cette page</span>
+    </button>
+
+    <p class="footer reveal" style="--d:.55s">© <span id="gsp-year">2026</span> Gestion Scolaire Pro</p>
+
+  </main>
 </div>
+
+<div class="toast" id="gsp-toast" role="status">Lien copié !</div>
 
 <script>
   document.getElementById('gsp-year').textContent = new Date().getFullYear();
+
+  /* ---------- i18n ---------- */
+  var I18N = {
+    fr: {
+      tagline1: 'Simple, rapide & sécurisé.',
+      tagline2: 'Gérez votre établissement en toute simplicité.',
+      status: 'En ligne — accédez à la plateforme',
+      chip1: 'Élèves', chip2: 'Enseignants', chip3: 'Notes & bulletins', chip4: 'Paiements', chip5: 'Absences',
+      site_t: 'Accéder au site', site_d: 'Entrez sur la plateforme dès maintenant',
+      ig_t: 'Instagram', ig_d: 'Suivez nos actualités',
+      wa_t: 'WhatsApp', wa_d: 'Contactez-nous directement',
+      em_t: 'Email',
+      share: 'Partager cette page',
+      toast_copied: 'Lien copié !',
+      toast_fail: 'Impossible de copier le lien'
+    },
+    en: {
+      tagline1: 'Simple, fast & secure.',
+      tagline2: 'Manage your school with ease.',
+      status: 'Online — access the platform',
+      chip1: 'Students', chip2: 'Teachers', chip3: 'Grades & reports', chip4: 'Payments', chip5: 'Attendance',
+      site_t: 'Visit the website', site_d: 'Enter the platform now',
+      ig_t: 'Instagram', ig_d: 'Follow our updates',
+      wa_t: 'WhatsApp', wa_d: 'Contact us directly',
+      em_t: 'Email',
+      share: 'Share this page',
+      toast_copied: 'Link copied!',
+      toast_fail: "Couldn't copy the link"
+    },
+    ar: {
+      tagline1: 'بسيط، سريع وآمن.',
+      tagline2: 'سيّروا مؤسستكم التعليمية بكل سهولة.',
+      status: 'متاح الآن — ادخلوا إلى المنصة',
+      chip1: 'التلاميذ', chip2: 'الأساتذة', chip3: 'النقط والبيانات', chip4: 'الأداءات', chip5: 'الغياب',
+      site_t: 'الدخول إلى الموقع', site_d: 'ادخلوا إلى المنصة الآن',
+      ig_t: 'إنستغرام', ig_d: 'تابعوا جديدنا',
+      wa_t: 'واتساب', wa_d: 'تواصلوا معنا مباشرة',
+      em_t: 'البريد الإلكتروني',
+      share: 'مشاركة هذه الصفحة',
+      toast_copied: 'تم نسخ الرابط!',
+      toast_fail: 'تعذّر نسخ الرابط'
+    }
+  };
+
+  var currentLang = 'fr';
+  var langButtons = document.querySelectorAll('.lang-btn');
+
+  function setLang(lang) {
+    if (!I18N[lang]) lang = 'fr';
+    currentLang = lang;
+    var dict = I18N[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.classList.toggle('lang-ar', lang === 'ar');
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    langButtons.forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem('gsp-lang', lang); } catch (e) {}
+  }
+
+  langButtons.forEach(function(btn) {
+    btn.addEventListener('click', function() { setLang(btn.getAttribute('data-lang')); });
+  });
+
+  (function initLang() {
+    var lang = null;
+    try { lang = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+    if (!lang) { try { lang = localStorage.getItem('gsp-lang'); } catch (e) {} }
+    if (!lang && navigator.language) {
+      if (navigator.language.indexOf('ar') === 0) lang = 'ar';
+      else if (navigator.language.indexOf('en') === 0) lang = 'en';
+    }
+    if (lang && lang !== 'fr') setLang(lang);
+  })();
+
+  /* ---------- spotlight qui suit le curseur ---------- */
+  document.querySelectorAll('.gsp-link').forEach(function(link) {
+    link.addEventListener('pointermove', function(e) {
+      var r = link.getBoundingClientRect();
+      link.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      link.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* ---------- partage ---------- */
+  var shareBtn = document.getElementById('gsp-share');
+  var toast = document.getElementById('gsp-toast');
+  var toastTimer;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { toast.classList.remove('show'); }, 2200);
+  }
+
+  shareBtn.addEventListener('click', function() {
+    var shareData = {
+      title: 'Gestion Scolaire Pro',
+      text: I18N[currentLang].tagline1,
+      url: window.location.href
+    };
+    if (navigator.share) {
+      navigator.share(shareData).catch(function() {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(window.location.href).then(function() {
+        showToast(I18N[currentLang].toast_copied);
+      }, function() {
+        showToast(I18N[currentLang].toast_fail);
+      });
+    } else {
+      showToast(window.location.href);
+    }
+  });
 </script>
 </body>
 </html>

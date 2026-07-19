@@ -8,6 +8,9 @@ desktop.ini
 .idea/
 *.swp
 
+# Local tooling
+.claude/
+
 # Env / secrets
 .env
 .env.*
