@@ -89,25 +89,39 @@
   .lang-toggle:focus-visible{outline:2px solid var(--blue-400); outline-offset:2px;}
   .lang-toggle.open{color:var(--blue-400); transform:rotate(8deg);}
   .lang-menu{
-    position:absolute; top:48px; inset-inline-end:0; min-width:152px;
-    background:var(--navy-800); border:1px solid var(--border); border-radius:14px;
-    padding:6px; display:flex; flex-direction:column; gap:2px;
+    position:absolute; top:48px; inset-inline-end:0; min-width:206px;
+    background:var(--navy-800); border:1px solid var(--border); border-radius:18px;
+    padding:8px; display:flex; flex-direction:column; gap:6px;
     box-shadow:var(--shadow);
     opacity:0; visibility:hidden; transform:translateY(-8px);
     transition:opacity .18s ease, transform .18s ease, visibility .18s;
     z-index:901;
   }
   .lang-menu.open{opacity:1; visibility:visible; transform:translateY(0);}
-  .lang-menu button{
-    display:flex; align-items:center; gap:8px; width:100%; text-align:start;
-    border:none; background:transparent; color:var(--text-dim);
-    font-family:'Cairo',sans-serif; font-weight:700; font-size:.82rem;
-    padding:9px 12px; border-radius:9px; cursor:pointer; transition:background .15s, color .15s;
+  .lang-option{
+    display:flex; align-items:center; gap:11px; width:100%; text-align:start;
+    border:none; background:rgba(255,255,255,.04); color:var(--text-dim);
+    font-family:'Cairo',sans-serif;
+    padding:8px 10px; border-radius:14px; cursor:pointer; transition:background .15s;
   }
-  .lang-menu button:hover{background:rgba(255,255,255,.06); color:var(--text);}
-  .lang-menu button.active{background:var(--blue-600); color:#fff;}
-  .lang-menu button .check{margin-inline-start:auto; opacity:0; flex-shrink:0;}
-  .lang-menu button.active .check{opacity:1;}
+  .lang-option:hover{background:rgba(255,255,255,.09);}
+  .lang-option:focus-visible{outline:2px solid var(--blue-400); outline-offset:2px;}
+  .lang-option.active{
+    background:linear-gradient(135deg,#7c5cff 0%,#4f39c9 100%);
+    box-shadow:0 8px 20px -6px rgba(90,60,220,.55);
+  }
+  .lang-option__flag{
+    flex:none; width:34px; height:34px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px; line-height:1; background:rgba(255,255,255,.08);
+  }
+  .lang-option.active .lang-option__flag{background:rgba(255,255,255,.22);}
+  .lang-option__text{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px;}
+  .lang-option__main{font-size:.85rem; font-weight:800; color:#fff;}
+  .lang-option__sub{font-size:.62rem; font-weight:700; letter-spacing:.05em; color:rgba(255,255,255,.5);}
+  .lang-option.active .lang-option__sub{color:rgba(255,255,255,.78);}
+  .lang-option__check{flex:none; opacity:0; color:#fff;}
+  .lang-option.active .lang-option__check{opacity:1;}
 
   .music-toggle{
     position:fixed; bottom:24px; inset-inline-start:24px; z-index:950;
@@ -330,7 +344,7 @@
 <div id="progress"></div>
 
 <nav>
-  <a class="brand" href="../" aria-label="Gestion Scolaire Pro — retour à la page des liens">
+  <a class="brand" href="../index.html" aria-label="Gestion Scolaire Pro — retour à la page des liens">
     <img src="logo.png" alt="شعار Gestion Scolaire Pro">
     <b>Gestion<span>Scolaire</span>Pro</b>
   </a>
@@ -345,9 +359,30 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9h17M3.5 15h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
       <div class="lang-menu" id="langMenu" role="menu">
-        <button type="button" role="menuitem" data-lang="en">English<svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button type="button" role="menuitem" data-lang="fr">Français<svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button type="button" role="menuitem" data-lang="ar">العربية<svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" role="menuitem" class="lang-option" data-lang="en">
+          <span class="lang-option__flag" aria-hidden="true">🇺🇸</span>
+          <span class="lang-option__text">
+            <span class="lang-option__main">English</span>
+            <span class="lang-option__sub">ENGLISH</span>
+          </span>
+          <svg class="lang-option__check" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" role="menuitem" class="lang-option" data-lang="fr">
+          <span class="lang-option__flag" aria-hidden="true">🇫🇷</span>
+          <span class="lang-option__text">
+            <span class="lang-option__main">Français</span>
+            <span class="lang-option__sub">FRANÇAIS</span>
+          </span>
+          <svg class="lang-option__check" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" role="menuitem" class="lang-option" data-lang="ar">
+          <span class="lang-option__flag" aria-hidden="true">🇲🇦</span>
+          <span class="lang-option__text">
+            <span class="lang-option__main">العربية</span>
+            <span class="lang-option__sub">ARABE</span>
+          </span>
+          <svg class="lang-option__check" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -782,7 +817,7 @@
       const val = key.split('.').reduce((o,k) => (o && o[k] !== undefined) ? o[k] : null, dict);
       if (val != null) el.textContent = val;
     });
-    document.querySelectorAll('.lang-menu button[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    document.querySelectorAll('.lang-option[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
     localStorage.setItem('gsp-lang', lang);
   }
 
@@ -803,7 +838,7 @@
     langToggle.setAttribute('aria-expanded', String(willOpen));
   });
 
-  document.querySelectorAll('.lang-menu button[data-lang]').forEach(b => {
+  document.querySelectorAll('.lang-option[data-lang]').forEach(b => {
     b.addEventListener('click', () => { applyLanguage(b.dataset.lang); closeLangMenu(); });
   });
 

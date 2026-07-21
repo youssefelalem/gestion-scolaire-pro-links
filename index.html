@@ -124,28 +124,41 @@
   .lang-toggle:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px;}
   .lang-toggle.open{color:#6ea8ff;transform:rotate(8deg);}
   .lang-menu{
-    position:absolute;top:48px;inset-inline-end:0;min-width:154px;
-    background:rgba(10,20,42,0.97);
+    position:absolute;top:48px;right:0;min-width:206px;
+    background:rgba(10,20,42,0.98);
     border:1px solid rgba(255,255,255,0.14);
-    border-radius:14px;padding:6px;
-    display:flex;flex-direction:column;gap:2px;
+    border-radius:18px;padding:8px;
+    display:flex;flex-direction:column;gap:6px;
     box-shadow:0 20px 44px -14px rgba(0,0,0,0.65);
     opacity:0;visibility:hidden;transform:translateY(-8px);
     transition:opacity .16s ease,transform .16s ease,visibility .16s;
   }
   .lang-menu.open{opacity:1;visibility:visible;transform:translateY(0);}
-  .lang-menu button{
-    display:flex;align-items:center;gap:8px;width:100%;text-align:start;
-    border:none;background:transparent;color:var(--text-soft);
-    font-family:'Manrope','Tajawal',system-ui,sans-serif;
-    font-size:13.5px;font-weight:700;letter-spacing:0.01em;
-    padding:9px 12px;border-radius:9px;cursor:pointer;
-    transition:background .15s ease,color .15s ease;
+  .lang-option{
+    display:flex;align-items:center;gap:11px;width:100%;text-align:start;
+    border:none;background:rgba(255,255,255,0.04);color:var(--text-soft);
+    font-family:inherit;
+    padding:8px 10px;border-radius:14px;cursor:pointer;
+    transition:background .15s ease;
   }
-  .lang-menu button:hover{background:rgba(255,255,255,0.08);color:#fff;}
-  .lang-menu button.active{background:rgba(30,111,242,0.85);color:#fff;}
-  .lang-menu button .check{margin-inline-start:auto;opacity:0;flex-shrink:0;}
-  .lang-menu button.active .check{opacity:1;}
+  .lang-option:hover{background:rgba(255,255,255,0.09);}
+  .lang-option:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px;}
+  .lang-option.active{
+    background:linear-gradient(135deg,#7c5cff 0%,#4f39c9 100%);
+    box-shadow:0 8px 20px -6px rgba(90,60,220,0.55);
+  }
+  .lang-option__flag{
+    flex:none;width:34px;height:34px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;line-height:1;background:rgba(255,255,255,0.08);
+  }
+  .lang-option.active .lang-option__flag{background:rgba(255,255,255,0.22);}
+  .lang-option__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .lang-option__main{font-size:14px;font-weight:800;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;}
+  .lang-option__sub{font-size:10px;font-weight:700;letter-spacing:0.05em;color:rgba(255,255,255,0.5);}
+  .lang-option.active .lang-option__sub{color:rgba(255,255,255,0.78);}
+  .lang-option__check{flex:none;opacity:0;color:#fff;}
+  .lang-option.active .lang-option__check{opacity:1;}
 
   .music-toggle{
     position:fixed;bottom:22px;inset-inline-start:22px;z-index:20;
@@ -362,9 +375,30 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"></circle><ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.8"></ellipse><path d="M3.5 9h17M3.5 15h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
     </button>
     <div class="lang-menu" id="gsp-lang-menu" role="menu">
-      <button type="button" role="menuitem" data-lang="en">English<svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-      <button type="button" role="menuitem" data-lang="fr">Français<svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-      <button type="button" role="menuitem" data-lang="ar">العربية<svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <button type="button" role="menuitem" class="lang-option" data-lang="en">
+        <span class="lang-option__flag" aria-hidden="true">🇺🇸</span>
+        <span class="lang-option__text">
+          <span class="lang-option__main">English</span>
+          <span class="lang-option__sub">ENGLISH</span>
+        </span>
+        <svg class="lang-option__check" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <button type="button" role="menuitem" class="lang-option" data-lang="fr">
+        <span class="lang-option__flag" aria-hidden="true">🇫🇷</span>
+        <span class="lang-option__text">
+          <span class="lang-option__main">Français</span>
+          <span class="lang-option__sub">FRANÇAIS</span>
+        </span>
+        <svg class="lang-option__check" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <button type="button" role="menuitem" class="lang-option" data-lang="ar">
+        <span class="lang-option__flag" aria-hidden="true">🇲🇦</span>
+        <span class="lang-option__text">
+          <span class="lang-option__main">العربية</span>
+          <span class="lang-option__sub">ARABE</span>
+        </span>
+        <svg class="lang-option__check" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
     </div>
   </div>
 
@@ -411,7 +445,7 @@
         <svg class="gsp-link__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       </a>
 
-      <a class="gsp-link reveal" style="--d:.22s" href="roadmap/" target="_blank" rel="noopener">
+      <a class="gsp-link reveal" style="--d:.22s" href="roadmap/index.html" target="_blank" rel="noopener">
         <span class="gsp-link__icon icon--roadmap">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V4M4 4h11l-2 3.5L15 11H4" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </span>
@@ -519,7 +553,7 @@
   };
 
   var currentLang = 'en';
-  var langMenuButtons = document.querySelectorAll('.lang-menu button[data-lang]');
+  var langMenuButtons = document.querySelectorAll('.lang-option[data-lang]');
   var langToggle = document.getElementById('gsp-lang-toggle');
   var langMenu = document.getElementById('gsp-lang-menu');
 
