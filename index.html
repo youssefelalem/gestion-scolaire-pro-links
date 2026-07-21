@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gestion Scolaire Pro — Liens officiels</title>
-<meta name="description" content="Gestion Scolaire Pro — plateforme simple, rapide &amp; sécurisée pour gérer votre établissement : élèves, notes, paiements, absences. Accédez au site, suivez-nous sur Instagram ou contactez-nous sur WhatsApp.">
+<title>Gestion Scolaire Pro — Official Links</title>
+<meta name="description" content="Gestion Scolaire Pro — a simple, fast &amp; secure platform to manage your school: students, grades, payments, attendance. Visit the site, follow us on Instagram or reach us on WhatsApp.">
 
 <meta property="og:title" content="Gestion Scolaire Pro">
-<meta property="og:description" content="Simple, rapide &amp; sécurisé. Gérez votre établissement scolaire en toute simplicité.">
+<meta property="og:description" content="Simple, fast &amp; secure. Manage your school with ease.">
 <meta property="og:url" content="https://youssefelalem.github.io/gestion-scolaire-pro-links/">
 <meta property="og:image" content="https://youssefelalem.github.io/gestion-scolaire-pro-links/assets/og-logo.png">
 <meta property="og:image:secure_url" content="https://youssefelalem.github.io/gestion-scolaire-pro-links/assets/og-logo.png">
@@ -15,11 +15,12 @@
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="ar_MA">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Gestion Scolaire Pro">
-<meta name="twitter:description" content="Simple, rapide &amp; sécurisé. Gérez votre établissement scolaire en toute simplicité.">
+<meta name="twitter:description" content="Simple, fast &amp; secure. Manage your school with ease.">
 <meta name="twitter:image" content="https://youssefelalem.github.io/gestion-scolaire-pro-links/assets/og-logo.png">
 <meta name="theme-color" content="#0c1b3a">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png?v=2">
@@ -109,22 +110,64 @@
   }
 
   .lang-switch{
-    position:absolute;top:18px;right:18px;z-index:2;
-    display:flex;gap:4px;padding:4px;border-radius:999px;
+    position:absolute;top:18px;right:18px;z-index:5;
+  }
+  .lang-toggle{
+    width:40px;height:40px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
     background:rgba(10,23,48,0.78);
-    border:1px solid rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.14);
+    color:var(--text-soft);cursor:pointer;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease,color .18s ease;
   }
-  .lang-btn{
-    border:none;cursor:pointer;
-    padding:6px 13px;border-radius:999px;
-    background:transparent;color:var(--text-dim);
+  .lang-toggle:hover{background:rgba(20,38,74,0.9);border-color:rgba(255,255,255,0.26);}
+  .lang-toggle:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px;}
+  .lang-toggle.open{color:#6ea8ff;transform:rotate(8deg);}
+  .lang-menu{
+    position:absolute;top:48px;inset-inline-end:0;min-width:154px;
+    background:rgba(10,20,42,0.97);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:14px;padding:6px;
+    display:flex;flex-direction:column;gap:2px;
+    box-shadow:0 20px 44px -14px rgba(0,0,0,0.65);
+    opacity:0;visibility:hidden;transform:translateY(-8px);
+    transition:opacity .16s ease,transform .16s ease,visibility .16s;
+  }
+  .lang-menu.open{opacity:1;visibility:visible;transform:translateY(0);}
+  .lang-menu button{
+    display:flex;align-items:center;gap:8px;width:100%;text-align:start;
+    border:none;background:transparent;color:var(--text-soft);
     font-family:'Manrope','Tajawal',system-ui,sans-serif;
-    font-size:13px;font-weight:700;letter-spacing:0.02em;
-    transition:background .18s ease,color .18s ease;
+    font-size:13.5px;font-weight:700;letter-spacing:0.01em;
+    padding:9px 12px;border-radius:9px;cursor:pointer;
+    transition:background .15s ease,color .15s ease;
   }
-  .lang-btn:hover{color:var(--text-soft);}
-  .lang-btn:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px;}
-  .lang-btn.active{background:rgba(30,111,242,0.85);color:#fff;}
+  .lang-menu button:hover{background:rgba(255,255,255,0.08);color:#fff;}
+  .lang-menu button.active{background:rgba(30,111,242,0.85);color:#fff;}
+  .lang-menu button .check{margin-inline-start:auto;opacity:0;flex-shrink:0;}
+  .lang-menu button.active .check{opacity:1;}
+
+  .music-toggle{
+    position:fixed;bottom:22px;inset-inline-start:22px;z-index:20;
+    width:48px;height:48px;border-radius:50%;
+    background:rgba(10,23,48,0.78);
+    border:1px solid rgba(255,255,255,0.14);
+    display:flex;align-items:center;justify-content:center;
+    color:#6ea8ff;cursor:pointer;
+    box-shadow:0 14px 30px -10px rgba(0,0,0,0.55);
+    transition:transform .2s ease,border-color .2s ease;
+  }
+  .music-toggle:hover{transform:scale(1.07);border-color:rgba(255,255,255,0.28);}
+  .music-toggle:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px;}
+  .music-toggle .bars{display:none;align-items:flex-end;gap:3px;height:15px;}
+  .music-toggle.playing .icon-note{display:none;}
+  .music-toggle.playing .bars{display:flex;}
+  .music-toggle .bars span{width:3px;background:#6ea8ff;border-radius:2px;animation:gsp-eq .9s ease-in-out infinite;}
+  .music-toggle .bars span:nth-child(1){height:6px;animation-delay:0s;}
+  .music-toggle .bars span:nth-child(2){height:13px;animation-delay:.15s;}
+  .music-toggle .bars span:nth-child(3){height:9px;animation-delay:.3s;}
+  .music-toggle .bars span:nth-child(4){height:15px;animation-delay:.45s;}
+  @keyframes gsp-eq{0%,100%{transform:scaleY(0.4);}50%{transform:scaleY(1);}}
 
   .card{
     width:100%;max-width:480px;
@@ -244,6 +287,7 @@
     pointer-events:none;
   }
 
+  .icon--roadmap{background:linear-gradient(135deg,#7c5cff 0%,#4f39c9 100%);}
   .icon--instagram{background:linear-gradient(135deg,#f9ce34 0%,#ee2a7b 50%,#6228d7 100%);}
   .icon--whatsapp{background:#25d366;}
   .icon--email{background:#ea4335;}
@@ -299,7 +343,8 @@
     .reveal{animation:none;}
     .logo-badge,.status__dot,.orb--right,.orb--left{animation:none;}
     .gsp-link--primary::after{display:none;}
-    .gsp-link,.gsp-link__chev,.gsp-link::before,.share,.lang-btn{transition:none;}
+    .gsp-link,.gsp-link__chev,.gsp-link::before,.share,.lang-toggle,.lang-menu,.music-toggle{transition:none;}
+    .music-toggle .bars span{animation:none;}
   }
 </style>
 </head>
@@ -312,11 +357,22 @@
   <div class="orb orb--right"></div>
   <div class="orb orb--left"></div>
 
-  <div class="lang-switch" role="group" aria-label="Langue / Language / اللغة">
-    <button class="lang-btn active" type="button" data-lang="fr" aria-label="Français">FR</button>
-    <button class="lang-btn" type="button" data-lang="en" aria-label="English">EN</button>
-    <button class="lang-btn" type="button" data-lang="ar" aria-label="العربية">عربي</button>
+  <div class="lang-switch">
+    <button class="lang-toggle" id="gsp-lang-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose language / Choisir la langue / اختر اللغة">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"></circle><ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.8"></ellipse><path d="M3.5 9h17M3.5 15h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+    </button>
+    <div class="lang-menu" id="gsp-lang-menu" role="menu">
+      <button type="button" role="menuitem" data-lang="en">English<svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <button type="button" role="menuitem" data-lang="fr">Français<svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <button type="button" role="menuitem" data-lang="ar">العربية<svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    </div>
   </div>
+
+  <button class="music-toggle" id="gsp-music-toggle" type="button" aria-label="Play background music" title="Play/mute background music">
+    <svg class="icon-note" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+    <span class="bars"><span></span><span></span><span></span><span></span></span>
+  </button>
+  <audio id="gsp-bg-music" src="roadmap/bg-music.mp3" loop preload="none"></audio>
 
   <main class="card">
 
@@ -353,6 +409,17 @@
           <span class="gsp-link__desc" data-i18n="site_d">Entrez sur la plateforme dès maintenant</span>
         </span>
         <svg class="gsp-link__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+
+      <a class="gsp-link reveal" style="--d:.22s" href="roadmap/" target="_blank" rel="noopener">
+        <span class="gsp-link__icon icon--roadmap">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V4M4 4h11l-2 3.5L15 11H4" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </span>
+        <span class="gsp-link__body">
+          <span class="gsp-link__title" data-i18n="rm_t">Roadmap</span>
+          <span class="gsp-link__desc" data-i18n="rm_d">Discover our vision and journey</span>
+        </span>
+        <svg class="gsp-link__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="#7e93bd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       </a>
 
       <a class="gsp-link reveal" style="--d:.26s" href="https://www.instagram.com/gestionscolairepro/" target="_blank" rel="noopener">
@@ -413,6 +480,7 @@
       status: 'En ligne — accédez à la plateforme',
       chip1: 'Élèves', chip2: 'Enseignants', chip3: 'Notes & bulletins', chip4: 'Paiements', chip5: 'Absences',
       site_t: 'Accéder au site', site_d: 'Entrez sur la plateforme dès maintenant',
+      rm_t: 'Feuille de route', rm_d: 'Découvrez notre vision et notre parcours',
       ig_t: 'Instagram', ig_d: 'Suivez nos actualités',
       wa_t: 'WhatsApp', wa_d: 'Contactez-nous directement',
       em_t: 'Email',
@@ -426,6 +494,7 @@
       status: 'Online — access the platform',
       chip1: 'Students', chip2: 'Teachers', chip3: 'Grades & reports', chip4: 'Payments', chip5: 'Attendance',
       site_t: 'Visit the website', site_d: 'Enter the platform now',
+      rm_t: 'Roadmap', rm_d: 'Discover our vision and journey',
       ig_t: 'Instagram', ig_d: 'Follow our updates',
       wa_t: 'WhatsApp', wa_d: 'Contact us directly',
       em_t: 'Email',
@@ -439,6 +508,7 @@
       status: 'متاح الآن — ادخلوا إلى المنصة',
       chip1: 'التلاميذ', chip2: 'الأساتذة', chip3: 'النقط والبيانات', chip4: 'الأداءات', chip5: 'الغياب',
       site_t: 'الدخول إلى الموقع', site_d: 'ادخلوا إلى المنصة الآن',
+      rm_t: 'خارطة الطريق', rm_d: 'اكتشفوا رؤيتنا ومسيرتنا',
       ig_t: 'إنستغرام', ig_d: 'تابعوا جديدنا',
       wa_t: 'واتساب', wa_d: 'تواصلوا معنا مباشرة',
       em_t: 'البريد الإلكتروني',
@@ -448,11 +518,13 @@
     }
   };
 
-  var currentLang = 'fr';
-  var langButtons = document.querySelectorAll('.lang-btn');
+  var currentLang = 'en';
+  var langMenuButtons = document.querySelectorAll('.lang-menu button[data-lang]');
+  var langToggle = document.getElementById('gsp-lang-toggle');
+  var langMenu = document.getElementById('gsp-lang-menu');
 
   function setLang(lang) {
-    if (!I18N[lang]) lang = 'fr';
+    if (!I18N[lang]) lang = 'en';
     currentLang = lang;
     var dict = I18N[lang];
     document.documentElement.lang = lang;
@@ -462,15 +534,34 @@
       var key = el.getAttribute('data-i18n');
       if (dict[key]) el.textContent = dict[key];
     });
-    langButtons.forEach(function(btn) {
+    langMenuButtons.forEach(function(btn) {
       btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
     });
     try { localStorage.setItem('gsp-lang', lang); } catch (e) {}
   }
 
-  langButtons.forEach(function(btn) {
-    btn.addEventListener('click', function() { setLang(btn.getAttribute('data-lang')); });
+  function closeLangMenu() {
+    langMenu.classList.remove('open');
+    langToggle.classList.remove('open');
+    langToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  langToggle.addEventListener('click', function(e) {
+    e.stopPropagation();
+    var willOpen = !langMenu.classList.contains('open');
+    langMenu.classList.toggle('open', willOpen);
+    langToggle.classList.toggle('open', willOpen);
+    langToggle.setAttribute('aria-expanded', String(willOpen));
   });
+
+  langMenuButtons.forEach(function(btn) {
+    btn.addEventListener('click', function() { setLang(btn.getAttribute('data-lang')); closeLangMenu(); });
+  });
+
+  document.addEventListener('click', function(e) {
+    if (!langMenu.contains(e.target) && e.target !== langToggle) closeLangMenu();
+  });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLangMenu(); });
 
   (function initLang() {
     var lang = null;
@@ -478,9 +569,11 @@
     if (!lang) { try { lang = localStorage.getItem('gsp-lang'); } catch (e) {} }
     if (!lang && navigator.language) {
       if (navigator.language.indexOf('ar') === 0) lang = 'ar';
-      else if (navigator.language.indexOf('en') === 0) lang = 'en';
+      else if (navigator.language.indexOf('fr') === 0) lang = 'fr';
+      else lang = 'en';
     }
-    if (lang && lang !== 'fr') setLang(lang);
+    if (lang && lang !== 'en') setLang(lang);
+    else setLang('en');
   })();
 
   /* ---------- spotlight qui suit le curseur ---------- */
@@ -522,6 +615,33 @@
       showToast(window.location.href);
     }
   });
+
+  /* ---------- musique de fond ---------- */
+  var musicToggle = document.getElementById('gsp-music-toggle');
+  var bgMusic = document.getElementById('gsp-bg-music');
+  bgMusic.volume = 0.35;
+  var musicUserPaused = false;
+
+  function playMusic() {
+    bgMusic.play().then(function() { musicToggle.classList.add('playing'); }).catch(function() {});
+  }
+  function pauseMusic() {
+    bgMusic.pause();
+    musicToggle.classList.remove('playing');
+  }
+
+  musicToggle.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (bgMusic.paused) { playMusic(); musicUserPaused = false; }
+    else { pauseMusic(); musicUserPaused = true; }
+  });
+
+  function firstGestureHandler() {
+    if (!musicUserPaused && bgMusic.paused) playMusic();
+  }
+  document.addEventListener('click', firstGestureHandler, { once: true });
+  document.addEventListener('touchstart', firstGestureHandler, { once: true });
+  document.addEventListener('keydown', firstGestureHandler, { once: true });
 </script>
 </body>
 </html>
