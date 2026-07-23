@@ -113,8 +113,9 @@
   .lang-option__flag{
     flex:none; width:34px; height:34px; border-radius:10px;
     display:flex; align-items:center; justify-content:center;
-    font-size:18px; line-height:1; background:rgba(255,255,255,.08);
+    overflow:hidden; background:rgba(255,255,255,.08);
   }
+  .lang-option__flag svg{width:100%; height:100%; display:block;}
   .lang-option.active .lang-option__flag{background:rgba(255,255,255,.22);}
   .lang-option__text{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px;}
   .lang-option__main{font-size:.85rem; font-weight:800; color:#fff;}
@@ -360,7 +361,9 @@
       </button>
       <div class="lang-menu" id="langMenu" role="menu">
         <button type="button" role="menuitem" class="lang-option" data-lang="en">
-          <span class="lang-option__flag" aria-hidden="true">🇺🇸</span>
+          <span class="lang-option__flag" aria-hidden="true">
+            <svg viewBox="0 0 19 10" preserveAspectRatio="xMidYMid slice"><rect width="19" height="10" fill="#B22234"/><g fill="#fff"><rect y="0.77" width="19" height="0.77"/><rect y="2.31" width="19" height="0.77"/><rect y="3.85" width="19" height="0.77"/><rect y="5.38" width="19" height="0.77"/><rect y="6.92" width="19" height="0.77"/><rect y="8.46" width="19" height="0.77"/></g><rect width="7.6" height="5.38" fill="#3C3B6E"/></svg>
+          </span>
           <span class="lang-option__text">
             <span class="lang-option__main">English</span>
             <span class="lang-option__sub">ENGLISH</span>
@@ -368,7 +371,9 @@
           <svg class="lang-option__check" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <button type="button" role="menuitem" class="lang-option" data-lang="fr">
-          <span class="lang-option__flag" aria-hidden="true">🇫🇷</span>
+          <span class="lang-option__flag" aria-hidden="true">
+            <svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" x="0" fill="#0055A4"/><rect width="1" height="2" x="1" fill="#FFFFFF"/><rect width="1" height="2" x="2" fill="#EF4135"/></svg>
+          </span>
           <span class="lang-option__text">
             <span class="lang-option__main">Français</span>
             <span class="lang-option__sub">FRANÇAIS</span>
@@ -376,7 +381,9 @@
           <svg class="lang-option__check" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <button type="button" role="menuitem" class="lang-option" data-lang="ar">
-          <span class="lang-option__flag" aria-hidden="true">🇲🇦</span>
+          <span class="lang-option__flag" aria-hidden="true">
+            <svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="3" height="2" fill="#C1272D"/><path d="M1.5,0.5 L1.6117,0.8463 L1.9755,0.8455 L1.6807,1.0587 L1.7939,1.4045 L1.5,1.19 L1.2061,1.4045 L1.3193,1.0587 L1.0245,0.8455 L1.3883,0.8463 Z" fill="none" stroke="#006233" stroke-width="0.07"/></svg>
+          </span>
           <span class="lang-option__text">
             <span class="lang-option__main">العربية</span>
             <span class="lang-option__sub">ARABE</span>
