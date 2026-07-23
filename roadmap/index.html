@@ -40,6 +40,7 @@
     overflow-x:hidden;
     line-height:1.7;
   }
+  html[lang="zh"] body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Tajawal',sans-serif;}
   ::selection{background:var(--blue-500); color:#fff;}
 
   /* decorative hexagon watermark, echoes the logo mark */
@@ -356,7 +357,7 @@
       <li><a href="#vision" data-i18n="nav.vision">الرؤية</a></li>
     </ul>
     <div class="lang-switch">
-      <button class="lang-toggle" id="langToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose language / Choisir la langue / اختر اللغة">
+      <button class="lang-toggle" id="langToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose language / Choisir la langue / اختر اللغة / 选择语言">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9h17M3.5 15h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
       <div class="lang-menu" id="langMenu" role="menu">
@@ -387,6 +388,16 @@
           <span class="lang-option__text">
             <span class="lang-option__main">العربية</span>
             <span class="lang-option__sub">ARABE</span>
+          </span>
+          <svg class="lang-option__check" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" role="menuitem" class="lang-option" data-lang="zh">
+          <span class="lang-option__flag" aria-hidden="true">
+            <svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice"><rect width="30" height="20" fill="#EE1C25"/><g fill="#FFDE00"><path d="M0,-1 L0.2245,-0.309 L0.9511,-0.309 L0.3633,0.118 L0.5878,0.809 L0,0.382 L-0.5878,0.809 L-0.3633,0.118 L-0.9511,-0.309 L-0.2245,-0.309 Z" transform="translate(5 5) scale(3)"/><path d="M0,-1 L0.2245,-0.309 L0.9511,-0.309 L0.3633,0.118 L0.5878,0.809 L0,0.382 L-0.5878,0.809 L-0.3633,0.118 L-0.9511,-0.309 L-0.2245,-0.309 Z" transform="translate(10 2)"/><path d="M0,-1 L0.2245,-0.309 L0.9511,-0.309 L0.3633,0.118 L0.5878,0.809 L0,0.382 L-0.5878,0.809 L-0.3633,0.118 L-0.9511,-0.309 L-0.2245,-0.309 Z" transform="translate(12.5 4.5)"/><path d="M0,-1 L0.2245,-0.309 L0.9511,-0.309 L0.3633,0.118 L0.5878,0.809 L0,0.382 L-0.5878,0.809 L-0.3633,0.118 L-0.9511,-0.309 L-0.2245,-0.309 Z" transform="translate(12.5 7.5)"/><path d="M0,-1 L0.2245,-0.309 L0.9511,-0.309 L0.3633,0.118 L0.5878,0.809 L0,0.382 L-0.5878,0.809 L-0.3633,0.118 L-0.9511,-0.309 L-0.2245,-0.309 Z" transform="translate(10 10)"/></g></svg>
+          </span>
+          <span class="lang-option__text">
+            <span class="lang-option__main">中文</span>
+            <span class="lang-option__sub">CHINOIS</span>
           </span>
           <svg class="lang-option__check" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -810,12 +821,61 @@
       },
       closing:{quote:"From a single line of code in a Moroccan city, to a digital infrastructure serving thousands of families, teachers and schools", signTagline:"Made in Morocco, for Morocco"},
       footer:{tagline:"All rights reserved."}
+    },
+    zh: {
+      nav:{story:"历程", goals:"目标", vision:"愿景"},
+      hero:{
+        eyebrow:"从一个学生的想法到摩洛哥 SaaS 平台",
+        titleLine1:"路线图",
+        subtitle:"一个始于一行代码的项目，如今正成长为服务摩洛哥私立教育的数字基础设施。",
+        stats:{commits:"自启动以来的技术提交", months:"个月的开发", phases:"个重大发展阶段", market:"摩洛哥私立教育在校学生 — 目标市场"},
+        scrollCue:"探索历程"
+      },
+      story:{
+        kicker:"我们的起点", title:"项目时间线",
+        subtitle:"六个阶段，一次次提交，把项目从简单的本地系统建成多机构平台。",
+        p1:{date:"2025年10月 – 11月", title:"🌱 奠基", li1:"第一版：仪表盘、教师管理、缴费与考勤", li2:"PWA 支持与移动端安装指南", li3:"首次部署尝试（先 Railway 后 Vercel）"},
+        p2:{date:"2025年11月 – 12月", title:"🧱 稳定与扩展", li1:"全面的专业化代码重构", li2:"Firebase Cloud Messaging 与首批通知", li3:"灵活的缴费方式：按月 / 按课时 / 按科目"},
+        p3:{date:"2026年1月 – 2月", title:"🔄 架构重建", li1:"全新侧边栏，按角色分配权限（管理员/教师）", li2:"课程日历、统计与报表", li3:"ErrorBoundary 与用户体验优化"},
+        p4:{date:"2026年3月 – 4月", title:"⚙️ 真正的后端", li1:"从本地 JSON 迁移到 MongoDB", li2:"完整 Docker 方案（多阶段构建 + docker-compose）", li3:"JWT 认证，并开始认真规划 SaaS"},
+        p5:{date:"2026年5月 – 6月", title:"🏫 多机构系统", li1:"仅 5 月就有 167 次提交 — 全面重建", li2:"机构独立注册 + 数据隔离（租户隔离）", li3:"SuperAdmin 后台：总览、学校、安全、审计日志"},
+        p6:{date:"2026年7月", badge:"当前阶段", title:"🚀 套餐与通知", li1:"完整的套餐与订阅系统（免费 / 标准 / 专业）", li2:"套餐上限提醒 + 投诉系统 + SuperAdmin 消息", li3:"面向教师的完整个人通知系统（铃铛 + 实时通知）"}
+      },
+      goals:{
+        kicker:"我们的方向", title:"激励摩洛哥校长的目标",
+        subtitle:"服务机构内每一类角色的短期目标。",
+        tabs:{parents:"家长", teachers:"教师", admin:"行政管理", all:"面向所有人"},
+        parents:{
+          c1:{title:"令人安心的沟通", li1:"实时掌握孩子的信息：考勤、成绩、缴费", li2:"在应用内直接向校方提交投诉", li3:"无故缺勤即时通知"},
+          c2:{title:"无需奔波的缴费", li1:"在线缴纳费用，无需专程到校", li2:"每一笔历史缴费都有透明记录"}
+        },
+        teachers:{
+          c1:{title:"稳定的收入保障", li1:"通过平台直接发放工资", li2:"在同一平台浏览其他学校的招聘信息"},
+          c2:{title:"教学日的智能助手", li1:"提供改进教学表现或关注重点学生的建议", li2:"可与手机同步的个人课程表"}
+        },
+        admin:{
+          c1:{title:"专业的管理权限", li1:"精细管理机构内用户的角色权限", li2:"按机构形象完全定制应用界面", li3:"可选用机构专属的服务器与数据库，安全性更高"},
+          c2:{title:"日常工作自动化", li1:"自动生成课程表（emploi du temps）", li2:"在学生档案中自动录入成绩", li3:"集中管理机构的文件与档案", li4:"支持自动扣费，减少人工操作"}
+        },
+        all:{c1:{title:"快速查询聊天机器人", li1:"即时获取信息，无需在菜单和页面中翻找", li2:"同一界面同时服务家长、教师与行政人员"}}
+      },
+      vision:{
+        kicker:"长远愿景", title:"值得冒险的宏大目标",
+        subtitle:"不只是一个应用 — 而是摩洛哥及周边地区私立教育的数字基础设施。",
+        c1:{title:"走向摩洛哥全境与海外", desc:"将系统推广到摩洛哥各类教育机构，随后进入非洲及法语国家市场。", tag:"地域扩张"},
+        c2:{title:"战略合作", desc:"与同领域的企业建立合作（数字教育、面向学校的金融解决方案）。", tag:"协同增长"},
+        c3:{title:"面向开发者的开放平台", desc:"让开发者构建可接入本应用的扩展，为各自机构定制专属功能。"},
+        c4:{kicker:"04 — 宏大愿景", title:"标杆级数字基础设施", desc:"成为摩洛哥私立教育的数字入口：每一个新参与者（银行、保险、校车服务）都通过本平台接入，而非相反。", tag:"长期愿景"}
+      },
+      closing:{quote:"从摩洛哥一座城市里的一行代码，到服务数千家庭、教师与学校的数字基础设施", signTagline:"摩洛哥制造，服务摩洛哥"},
+      footer:{tagline:"版权所有。"}
     }
   };
 
-  const dirMap = { ar:'rtl', fr:'ltr', en:'ltr' };
+  const dirMap = { ar:'rtl', fr:'ltr', en:'ltr', zh:'ltr' };
 
   function applyLanguage(lang){
+    if (!translations[lang]) lang = 'en';
     const dict = translations[lang];
     document.documentElement.lang = lang;
     document.documentElement.dir = dirMap[lang];
