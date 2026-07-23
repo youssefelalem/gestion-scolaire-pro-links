@@ -72,7 +72,11 @@
   html.lang-ar body{font-family:'Tajawal','Manrope',system-ui,sans-serif;}
   html.lang-ar .gsp-link__title,
   html.lang-ar .status__label,
-  html.lang-ar .tagline{font-family:'Tajawal',sans-serif;}
+  html.lang-ar .tagline{font-family:'Tajawal','Manrope',system-ui,sans-serif;}
+  html.lang-zh body{font-family:'Manrope','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif;}
+  html.lang-zh .gsp-link__title,
+  html.lang-zh .status__label,
+  html.lang-zh .tagline{font-family:'Plus Jakarta Sans','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;}
 
   .page{
     min-height:100vh;
@@ -130,10 +134,11 @@
     border-radius:18px;padding:8px;
     display:flex;flex-direction:column;gap:6px;
     box-shadow:0 20px 44px -14px rgba(0,0,0,0.65);
-    opacity:0;visibility:hidden;transform:translateY(-8px);
+    transform-origin:top right;
+    opacity:0;visibility:hidden;transform:translateY(-8px) scale(.8);
     transition:opacity .16s ease,transform .16s ease,visibility .16s;
   }
-  .lang-menu.open{opacity:1;visibility:visible;transform:translateY(0);}
+  .lang-menu.open{opacity:1;visibility:visible;transform:translateY(0) scale(.8);}
   .lang-option{
     display:flex;align-items:center;gap:11px;width:100%;text-align:start;
     border:none;background:rgba(255,255,255,0.04);color:var(--text-soft);
@@ -155,7 +160,7 @@
   .lang-option__flag svg{width:100%;height:100%;display:block;}
   .lang-option.active .lang-option__flag{background:rgba(255,255,255,0.22);}
   .lang-option__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
-  .lang-option__main{font-size:14px;font-weight:800;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;}
+  .lang-option__main{font-size:14px;font-weight:800;color:#fff;font-family:'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif;}
   .lang-option__sub{font-size:10px;font-weight:700;letter-spacing:0.05em;color:rgba(255,255,255,0.5);}
   .lang-option.active .lang-option__sub{color:rgba(255,255,255,0.78);}
   .lang-option__check{flex:none;opacity:0;color:#fff;}
@@ -372,7 +377,7 @@
   <div class="orb orb--left"></div>
 
   <div class="lang-switch">
-    <button class="lang-toggle" id="gsp-lang-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose language / Choisir la langue / اختر اللغة">
+    <button class="lang-toggle" id="gsp-lang-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose language / Choisir la langue / اختر اللغة / 选择语言">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"></circle><ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.8"></ellipse><path d="M3.5 9h17M3.5 15h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
     </button>
     <div class="lang-menu" id="gsp-lang-menu" role="menu">
@@ -403,6 +408,16 @@
         <span class="lang-option__text">
           <span class="lang-option__main">العربية</span>
           <span class="lang-option__sub">ARABE</span>
+        </span>
+        <svg class="lang-option__check" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <button type="button" role="menuitem" class="lang-option" data-lang="zh">
+        <span class="lang-option__flag" aria-hidden="true">
+          <svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice"><rect width="30" height="20" fill="#EE1C25"/><g fill="#FFDE00"><path d="M0,-1 L0.2245,-0.309 L0.9511,-0.309 L0.3633,0.118 L0.5878,0.809 L0,0.382 L-0.5878,0.809 L-0.3633,0.118 L-0.9511,-0.309 L-0.2245,-0.309 Z" transform="translate(5 5) scale(3)"/><path d="M0,-1 L0.2245,-0.309 L0.9511,-0.309 L0.3633,0.118 L0.5878,0.809 L0,0.382 L-0.5878,0.809 L-0.3633,0.118 L-0.9511,-0.309 L-0.2245,-0.309 Z" transform="translate(10 2)"/><path d="M0,-1 L0.2245,-0.309 L0.9511,-0.309 L0.3633,0.118 L0.5878,0.809 L0,0.382 L-0.5878,0.809 L-0.3633,0.118 L-0.9511,-0.309 L-0.2245,-0.309 Z" transform="translate(12.5 4.5)"/><path d="M0,-1 L0.2245,-0.309 L0.9511,-0.309 L0.3633,0.118 L0.5878,0.809 L0,0.382 L-0.5878,0.809 L-0.3633,0.118 L-0.9511,-0.309 L-0.2245,-0.309 Z" transform="translate(12.5 7.5)"/><path d="M0,-1 L0.2245,-0.309 L0.9511,-0.309 L0.3633,0.118 L0.5878,0.809 L0,0.382 L-0.5878,0.809 L-0.3633,0.118 L-0.9511,-0.309 L-0.2245,-0.309 Z" transform="translate(10 10)"/></g></svg>
+        </span>
+        <span class="lang-option__text">
+          <span class="lang-option__main">中文</span>
+          <span class="lang-option__sub">CHINOIS</span>
         </span>
         <svg class="lang-option__check" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       </button>
@@ -556,6 +571,20 @@
       share: 'مشاركة هذه الصفحة',
       toast_copied: 'تم نسخ الرابط!',
       toast_fail: 'تعذّر نسخ الرابط'
+    },
+    zh: {
+      tagline1: '简单、快速、安全。',
+      tagline2: '轻松管理您的学校。',
+      status: '在线 — 立即访问平台',
+      chip1: '学生', chip2: '教师', chip3: '成绩与报告', chip4: '缴费', chip5: '考勤',
+      site_t: '访问网站', site_d: '立即进入平台',
+      rm_t: '路线图', rm_d: '了解我们的愿景与历程',
+      ig_t: 'Instagram', ig_d: '关注我们的最新动态',
+      wa_t: 'WhatsApp', wa_d: '直接联系我们',
+      em_t: '电子邮件',
+      share: '分享此页面',
+      toast_copied: '链接已复制！',
+      toast_fail: '无法复制链接'
     }
   };
 
@@ -571,6 +600,7 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.classList.toggle('lang-ar', lang === 'ar');
+    document.documentElement.classList.toggle('lang-zh', lang === 'zh');
     document.querySelectorAll('[data-i18n]').forEach(function(el) {
       var key = el.getAttribute('data-i18n');
       if (dict[key]) el.textContent = dict[key];
@@ -611,6 +641,7 @@
     if (!lang && navigator.language) {
       if (navigator.language.indexOf('ar') === 0) lang = 'ar';
       else if (navigator.language.indexOf('fr') === 0) lang = 'fr';
+      else if (navigator.language.indexOf('zh') === 0) lang = 'zh';
       else lang = 'en';
     }
     if (lang && lang !== 'en') setLang(lang);
