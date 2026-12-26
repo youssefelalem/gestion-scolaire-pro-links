@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gestion Scolaire Pro — Official Links</title>
-<meta name="description" content="Gestion Scolaire Pro — a simple, fast &amp; secure platform to manage your school: students, grades, payments, attendance. Visit the site, follow us on Instagram or reach us on WhatsApp.">
+<meta name="description" content="Gestion Scolaire Pro — a simple, fast &amp; secure platform to manage your school: students, payments, teacher pay, attendance. Visit the site, follow us on Instagram or reach us on WhatsApp.">
 
 <meta property="og:title" content="Gestion Scolaire Pro">
 <meta property="og:description" content="Simple, fast &amp; secure. Manage your school with ease.">
@@ -39,7 +39,7 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Gestion Scolaire Pro",
-  "url": "https://gestion-scolaire-pro.vercel.app/",
+  "url": "https://www.gestionscolairepro.app/",
   "logo": "https://youssefelalem.github.io/gestion-scolaire-pro-links/assets/og-logo.png",
   "sameAs": ["https://www.instagram.com/gestionscolairepro/", "https://www.linkedin.com/company/gestionscolairepro/"]
 }
@@ -161,28 +161,6 @@
   .lang-option.active .lang-option__sub{color:rgba(255,255,255,0.78);}
   .lang-option__check{flex:none;opacity:0;color:#fff;}
   .lang-option.active .lang-option__check{opacity:1;}
-
-  .music-toggle{
-    position:fixed;bottom:22px;inset-inline-start:22px;z-index:20;
-    width:48px;height:48px;border-radius:50%;
-    background:rgba(10,23,48,0.78);
-    border:1px solid rgba(255,255,255,0.14);
-    display:flex;align-items:center;justify-content:center;
-    color:#6ea8ff;cursor:pointer;
-    box-shadow:0 14px 30px -10px rgba(0,0,0,0.55);
-    transition:transform .2s ease,border-color .2s ease;
-  }
-  .music-toggle:hover{transform:scale(1.07);border-color:rgba(255,255,255,0.28);}
-  .music-toggle:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px;}
-  .music-toggle .bars{display:none;align-items:flex-end;gap:3px;height:15px;}
-  .music-toggle.playing .icon-note{display:none;}
-  .music-toggle.playing .bars{display:flex;}
-  .music-toggle .bars span{width:3px;background:#6ea8ff;border-radius:2px;animation:gsp-eq .9s ease-in-out infinite;}
-  .music-toggle .bars span:nth-child(1){height:6px;animation-delay:0s;}
-  .music-toggle .bars span:nth-child(2){height:13px;animation-delay:.15s;}
-  .music-toggle .bars span:nth-child(3){height:9px;animation-delay:.3s;}
-  .music-toggle .bars span:nth-child(4){height:15px;animation-delay:.45s;}
-  @keyframes gsp-eq{0%,100%{transform:scaleY(0.4);}50%{transform:scaleY(1);}}
 
   .card{
     width:100%;max-width:480px;
@@ -357,8 +335,7 @@
     .reveal{animation:none;}
     .logo-badge,.status__dot,.orb--right,.orb--left{animation:none;}
     .gsp-link--primary::after{display:none;}
-    .gsp-link,.gsp-link__chev,.gsp-link::before,.share,.lang-toggle,.lang-menu,.music-toggle{transition:none;}
-    .music-toggle .bars span{animation:none;}
+    .gsp-link,.gsp-link__chev,.gsp-link::before,.share,.lang-toggle,.lang-menu{transition:none;}
   }
 </style>
 </head>
@@ -419,11 +396,6 @@
     </div>
   </div>
 
-  <button class="music-toggle" id="gsp-music-toggle" type="button" aria-label="Play background music" title="Play/mute background music">
-    <svg class="icon-note" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-    <span class="bars"><span></span><span></span><span></span><span></span></span>
-  </button>
-  <audio id="gsp-bg-music" src="roadmap/bg-music.mp3" loop preload="none"></audio>
 
   <main class="card">
 
@@ -444,14 +416,14 @@
     <ul class="chips reveal" style="--d:.1s" aria-label="Fonctionnalités">
       <li data-i18n="chip1">Élèves</li>
       <li data-i18n="chip2">Enseignants</li>
-      <li data-i18n="chip3">Notes &amp; bulletins</li>
+      <li data-i18n="chip3">Salaires des enseignants</li>
       <li data-i18n="chip4">Paiements</li>
       <li data-i18n="chip5">Absences</li>
     </ul>
 
     <nav class="links" aria-label="Liens officiels">
 
-      <a class="gsp-link gsp-link--primary reveal" style="--d:.18s" href="https://gestion-scolaire-pro.vercel.app/" target="_blank" rel="noopener">
+      <a class="gsp-link gsp-link--primary reveal" style="--d:.18s" href="https://www.gestionscolairepro.app/" target="_blank" rel="noopener">
         <span class="gsp-link__icon">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.9"></circle><path d="M3.5 12h17M12 3.2c2.4 2.3 3.7 5.4 3.7 8.8s-1.3 6.5-3.7 8.8c-2.4-2.3-3.7-5.4-3.7-8.8s1.3-6.5 3.7-8.8Z" stroke="#fff" stroke-width="1.9" stroke-linecap="round"></path></svg>
         </span>
@@ -518,7 +490,7 @@
       tagline1: 'Simple, rapide & sécurisé.',
       tagline2: 'Gérez votre établissement en toute simplicité.',
       status: 'En ligne — accédez à la plateforme',
-      chip1: 'Élèves', chip2: 'Enseignants', chip3: 'Notes & bulletins', chip4: 'Paiements', chip5: 'Absences',
+      chip1: 'Élèves', chip2: 'Enseignants', chip3: 'Salaires des enseignants', chip4: 'Paiements', chip5: 'Absences',
       site_t: 'Accéder au site', site_d: 'Entrez sur la plateforme dès maintenant',
       ig_t: 'Instagram', ig_d: 'Suivez nos actualités',
       li_t: 'LinkedIn', li_d: 'Suivez notre page',
@@ -531,7 +503,7 @@
       tagline1: 'Simple, fast & secure.',
       tagline2: 'Manage your school with ease.',
       status: 'Online — access the platform',
-      chip1: 'Students', chip2: 'Teachers', chip3: 'Grades & reports', chip4: 'Payments', chip5: 'Attendance',
+      chip1: 'Students', chip2: 'Teachers', chip3: 'Teacher pay', chip4: 'Payments', chip5: 'Attendance',
       site_t: 'Visit the website', site_d: 'Enter the platform now',
       ig_t: 'Instagram', ig_d: 'Follow our updates',
       li_t: 'LinkedIn', li_d: 'Follow our page',
@@ -544,7 +516,7 @@
       tagline1: 'بسيط، سريع وآمن.',
       tagline2: 'سيّروا مؤسستكم التعليمية بكل سهولة.',
       status: 'متاح الآن — ادخلوا إلى المنصة',
-      chip1: 'التلاميذ', chip2: 'الأساتذة', chip3: 'النقط والبيانات', chip4: 'الأداءات', chip5: 'الغياب',
+      chip1: 'التلاميذ', chip2: 'الأساتذة', chip3: 'أجور الأساتذة', chip4: 'الأداءات', chip5: 'الغياب',
       site_t: 'الدخول إلى الموقع', site_d: 'ادخلوا إلى المنصة الآن',
       ig_t: 'إنستغرام', ig_d: 'تابعوا جديدنا',
       li_t: 'لينكدإن', li_d: 'تابعوا صفحتنا',
@@ -557,7 +529,7 @@
       tagline1: '简单、快速、安全。',
       tagline2: '轻松管理您的学校。',
       status: '在线 — 立即访问平台',
-      chip1: '学生', chip2: '教师', chip3: '成绩与报告', chip4: '缴费', chip5: '考勤',
+      chip1: '学生', chip2: '教师', chip3: '教师工资', chip4: '缴费', chip5: '考勤',
       site_t: '访问网站', site_d: '立即进入平台',
       ig_t: 'Instagram', ig_d: '关注我们的最新动态',
       li_t: 'LinkedIn', li_d: '关注我们的主页',
@@ -667,33 +639,6 @@
       showToast(window.location.href);
     }
   });
-
-  /* ---------- musique de fond ---------- */
-  var musicToggle = document.getElementById('gsp-music-toggle');
-  var bgMusic = document.getElementById('gsp-bg-music');
-  bgMusic.volume = 0.35;
-  var musicUserPaused = false;
-
-  function playMusic() {
-    bgMusic.play().then(function() { musicToggle.classList.add('playing'); }).catch(function() {});
-  }
-  function pauseMusic() {
-    bgMusic.pause();
-    musicToggle.classList.remove('playing');
-  }
-
-  musicToggle.addEventListener('click', function(e) {
-    e.stopPropagation();
-    if (bgMusic.paused) { playMusic(); musicUserPaused = false; }
-    else { pauseMusic(); musicUserPaused = true; }
-  });
-
-  function firstGestureHandler() {
-    if (!musicUserPaused && bgMusic.paused) playMusic();
-  }
-  document.addEventListener('click', firstGestureHandler, { once: true });
-  document.addEventListener('touchstart', firstGestureHandler, { once: true });
-  document.addEventListener('keydown', firstGestureHandler, { once: true });
 </script>
 </body>
 </html>
